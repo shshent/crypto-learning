@@ -1,34 +1,25 @@
-# crypto-learning
+# 🔐 crypto-learning
 
-A beginner-friendly project to learn how AES encryption works in Python and why weak passwords are dangerous.
+> Learn how AES encryption works in Python - and why weak passwords like `greencity123` can be cracked in <1000 tries.
 
-Built while learning about Cryptography - for educational purposes only.
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![For](https://img.shields.io/badge/For-Beginners-orange)
 
-### 📁 Files
+### 📂 Files
+| File | Kya Karta Hai |
+| :--- | :--- |
+| `encrypt.py` | Weak password se AES-CBC me encrypt karta hai |
+| `secure_app.py` | Strong random key + proper IV se secure version |
+| `hack.py` | Weak password ko brute-force karke todta hai - Demo ke liye |
 
-- **encrypt.py** - Encrypts a message like `Player Score: 9999` using AES-CBC with a password-derived key.
-- **secure_app.py** - Secure version that uses a strong random key and proper IV handling.
-- **hack.py** - Demonstrates a brute-force attack on a weak password (`greencity123`). Shows why `greencity123` can be cracked in <1000 tries.
+### ⚠️ Main Lesson
+**Weak Password = No Encryption**
+`greencity123` jaise password ko computer 1 second me try karke tod deta hai. Isliye hamesha **Strong Random Key + PBKDF2 + Random IV** use karo.
 
 ### 🚀 How to Run
-
-1. Install dependency:
-
-2. Run encryption:
- 
-3. Run the brute-force demo:
-   Expected output: `FOUND! Password is greencity123`
-
-### 🧠 What I Learned
-
-- AES needs an even-length hex string - `bytes.fromhex()` will fail if you cut the hex odd.
-- Using `hashlib.sha256(password)` to make a key is weak if the password is guessable.
-- Always use random IV and strong, non-guessable keys.
-- Padding (`pad` / `unpad`) is required for AES-CBC.
-
-### ⚠️ Disclaimer
-
-This project is for learning only. Do not use this code to attack real systems.
-
----
-Created by shshent   
+```bash
+pip install cryptography
+python encrypt.py
+python secure_app.py
+python hack.py
